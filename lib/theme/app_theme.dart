@@ -171,6 +171,7 @@ class AppTheme {
           borderSide: BorderSide(color: scheme.error, width: 1.5),
         ),
         errorStyle: textTheme.bodySmall?.copyWith(color: scheme.error),
+        errorMaxLines: 3,
         prefixIconColor: scheme.primary,
         suffixIconColor: scheme.primary,
       ),
@@ -231,6 +232,7 @@ class AppTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: scheme.surface,
+        iconColor: scheme.primary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         ),

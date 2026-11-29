@@ -64,7 +64,7 @@ class DoctorCard extends StatelessWidget {
                         children: [
                           Text(
                             doctor.displayName,
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleSmall?.copyWith(
                               color: colors.primary,
