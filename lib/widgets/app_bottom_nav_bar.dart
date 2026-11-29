@@ -16,7 +16,7 @@ class NavItem {
 }
 
 /// Rounded blue bottom bar from the Figma design (R6). The active tab
-/// gets a light pill behind its icon that slides in with an
+/// gets a light pill behind its icon that grows with an
 /// AnimatedContainer.
 class AppBottomNavBar extends StatelessWidget {
   final List<NavItem> items;
@@ -61,50 +61,42 @@ class AppBottomNavBar extends StatelessWidget {
                   excludeSemantics: true,
                   child: InkResponse(
                     onTap: () => onTap(i),
-                    child: Center(
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        curve: Curves.easeOut,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: i == currentIndex
-                              ? AppSpacing.md
-                              : AppSpacing.sm,
-                          vertical: AppSpacing.sm,
-                        ),
-                        decoration: BoxDecoration(
-                          color: i == currentIndex
-                              ? colors.onPrimary.withValues(alpha: 0.22)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(
-                            AppSpacing.radiusLg,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeOut,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: i == currentIndex
+                                ? AppSpacing.lg
+                                : AppSpacing.sm,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: i == currentIndex
+                                ? colors.onPrimary.withValues(alpha: 0.25)
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusLg,
+                            ),
+                          ),
+                          child: Icon(
+                            i == currentIndex
+                                ? items[i].activeIcon
+                                : items[i].icon,
+                            color: colors.onPrimary,
                           ),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              i == currentIndex
-                                  ? items[i].activeIcon
-                                  : items[i].icon,
-                              color: colors.onPrimary,
-                            ),
-                            if (i == currentIndex) ...[
-                              const SizedBox(width: AppSpacing.xs),
-                              Flexible(
-                                child: Text(
-                                  items[i].label,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.fade,
-                                  softWrap: false,
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: colors.onPrimary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
+                        const SizedBox(height: 2),
+                        Text(
+                          items[i].label,
+                          maxLines: 1,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colors.onPrimary,
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
                 ),
