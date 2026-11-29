@@ -71,6 +71,7 @@ class _CancelAppointmentScreenState extends State<CancelAppointmentScreen> {
               ),
               const SizedBox(height: AppSpacing.xl),
               FormField<String>(
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     value == null ? 'Please choose a reason.' : null,
                 builder: (field) => Column(

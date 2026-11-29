@@ -96,6 +96,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               ),
               const SizedBox(height: AppSpacing.sm),
               FormField<int>(
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 initialValue: _stars,
                 validator: (value) => (value ?? 0) == 0
                     ? 'Please tap a star to rate the visit.'

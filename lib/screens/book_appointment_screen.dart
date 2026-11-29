@@ -231,6 +231,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
               const SizedBox(height: AppSpacing.sm),
               // FormField lets the chips take part in form validation.
               FormField<String>(
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 initialValue: _timeSlot,
                 validator: _validateTimeSlot,
                 builder: (field) => Column(
@@ -272,60 +273,47 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 validator: Validators.fullName,
               ),
               const SizedBox(height: AppSpacing.lg),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 96,
-                    child: LabeledTextField(
-                      label: 'Age',
-                      controller: _ageController,
-                      hint: '30',
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      validator: Validators.age,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Gender', style: theme.textTheme.titleSmall),
-                        const SizedBox(height: AppSpacing.sm),
-                        FormField<String>(
-                          initialValue: _gender,
-                          validator: (value) =>
-                              value == null ? 'Please choose one.' : null,
-                          builder: (field) => Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Wrap(
-                                spacing: AppSpacing.xs,
-                                runSpacing: AppSpacing.xs,
-                                children: [
-                                  for (final gender in SampleData.genders)
-                                    ChoiceChip(
-                                      label: Text(gender),
-                                      selected: field.value == gender,
-                                      onSelected: (_) {
-                                        setState(() => _gender = gender);
-                                        field.didChange(gender);
-                                      },
-                                    ),
-                                ],
-                              ),
-                              if (field.hasError) _ErrorText(field.errorText!),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+              LabeledTextField(
+                label: 'Age',
+                controller: _ageController,
+                hint: '30',
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(3),
                 ],
+                validator: Validators.age,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Text('Gender', style: theme.textTheme.titleSmall),
+              const SizedBox(height: AppSpacing.sm),
+              FormField<String>(
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                initialValue: _gender,
+                validator: (value) => value == null
+                    ? "Please choose the patient's gender."
+                    : null,
+                builder: (field) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
+                      children: [
+                        for (final gender in SampleData.genders)
+                          ChoiceChip(
+                            label: Text(gender),
+                            selected: field.value == gender,
+                            onSelected: (_) {
+                              setState(() => _gender = gender);
+                              field.didChange(gender);
+                            },
+                          ),
+                      ],
+                    ),
+                    if (field.hasError) _ErrorText(field.errorText!),
+                  ],
+                ),
               ),
               const SizedBox(height: AppSpacing.lg),
               LabeledTextField(
