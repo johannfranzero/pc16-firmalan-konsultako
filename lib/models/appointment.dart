@@ -72,19 +72,19 @@ class Appointment {
   // ----- Saving to shared_preferences -----
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'doctorId': doctor.id,
-        'patientName': patientName,
-        'patientAge': patientAge,
-        'patientGender': patientGender,
-        'contactNumber': contactNumber,
-        'reason': reason,
-        'dateTime': dateTime.toIso8601String(),
-        'status': status.name,
-        'cancelReason': cancelReason,
-        'rating': rating,
-        'reviewComment': reviewComment,
-      };
+    'id': id,
+    'doctorId': doctor.id,
+    'patientName': patientName,
+    'patientAge': patientAge,
+    'patientGender': patientGender,
+    'contactNumber': contactNumber,
+    'reason': reason,
+    'dateTime': dateTime.toIso8601String(),
+    'status': status.name,
+    'cancelReason': cancelReason,
+    'rating': rating,
+    'reviewComment': reviewComment,
+  };
 
   /// Rebuilds an appointment from JSON. [findDoctor] turns the saved
   /// doctor id back into the [Doctor] object.

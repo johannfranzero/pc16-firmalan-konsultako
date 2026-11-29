@@ -33,7 +33,8 @@ class UserProfile {
     if (birth == null) return null;
     final now = DateTime.now();
     var years = now.year - birth.year;
-    final hadBirthday = now.month > birth.month ||
+    final hadBirthday =
+        now.month > birth.month ||
         (now.month == birth.month && now.day >= birth.day);
     if (!hadBirthday) years--;
     return years;
@@ -56,20 +57,20 @@ class UserProfile {
   }
 
   Map<String, dynamic> toJson() => {
-        'fullName': fullName,
-        'email': email,
-        'phone': phone,
-        'barangay': barangay,
-        'birthDate': birthDate?.toIso8601String(),
-      };
+    'fullName': fullName,
+    'email': email,
+    'phone': phone,
+    'barangay': barangay,
+    'birthDate': birthDate?.toIso8601String(),
+  };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
-        fullName: json['fullName'] as String,
-        email: json['email'] as String,
-        phone: json['phone'] as String,
-        barangay: json['barangay'] as String,
-        birthDate: json['birthDate'] == null
-            ? null
-            : DateTime.parse(json['birthDate'] as String),
-      );
+    fullName: json['fullName'] as String,
+    email: json['email'] as String,
+    phone: json['phone'] as String,
+    barangay: json['barangay'] as String,
+    birthDate: json['birthDate'] == null
+        ? null
+        : DateTime.parse(json['birthDate'] as String),
+  );
 }

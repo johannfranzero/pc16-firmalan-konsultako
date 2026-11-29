@@ -31,41 +31,43 @@ class AppTheme {
   /// Main brand color taken from the Figma design.
   static const Color brandBlue = Color(0xFF2260FF);
 
-  static final ColorScheme _lightScheme = ColorScheme.fromSeed(
-    seedColor: brandBlue,
-    brightness: Brightness.light,
-  ).copyWith(
-    primary: brandBlue,
-    onPrimary: Colors.white,
-    primaryContainer: const Color(0xFFCAD6FF),
-    onPrimaryContainer: const Color(0xFF0B2A80),
-    secondaryContainer: const Color(0xFFECF1FF),
-    onSecondaryContainer: brandBlue,
-    surface: Colors.white,
-    onSurface: const Color(0xFF14171F),
-    onSurfaceVariant: const Color(0xFF5F6675),
-    surfaceContainerHighest: const Color(0xFFECF1FF),
-    outline: const Color(0xFFCAD6FF),
-    error: const Color(0xFFD93636),
-  );
+  static final ColorScheme _lightScheme =
+      ColorScheme.fromSeed(
+        seedColor: brandBlue,
+        brightness: Brightness.light,
+      ).copyWith(
+        primary: brandBlue,
+        onPrimary: Colors.white,
+        primaryContainer: const Color(0xFFCAD6FF),
+        onPrimaryContainer: const Color(0xFF0B2A80),
+        secondaryContainer: const Color(0xFFECF1FF),
+        onSecondaryContainer: brandBlue,
+        surface: Colors.white,
+        onSurface: const Color(0xFF14171F),
+        onSurfaceVariant: const Color(0xFF5F6675),
+        surfaceContainerHighest: const Color(0xFFECF1FF),
+        outline: const Color(0xFFCAD6FF),
+        error: const Color(0xFFD93636),
+      );
 
-  static final ColorScheme _darkScheme = ColorScheme.fromSeed(
-    seedColor: brandBlue,
-    brightness: Brightness.dark,
-  ).copyWith(
-    primary: const Color(0xFF7A9BFF),
-    onPrimary: const Color(0xFF00185C),
-    primaryContainer: const Color(0xFF1D3577),
-    onPrimaryContainer: const Color(0xFFDCE4FF),
-    secondaryContainer: const Color(0xFF1A2236),
-    onSecondaryContainer: const Color(0xFFB4C6FF),
-    surface: const Color(0xFF0E1320),
-    onSurface: const Color(0xFFE8EBF3),
-    onSurfaceVariant: const Color(0xFFA4ABBD),
-    surfaceContainerHighest: const Color(0xFF1A2236),
-    outline: const Color(0xFF2E3B5E),
-    error: const Color(0xFFFF8A80),
-  );
+  static final ColorScheme _darkScheme =
+      ColorScheme.fromSeed(
+        seedColor: brandBlue,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: const Color(0xFF7A9BFF),
+        onPrimary: const Color(0xFF00185C),
+        primaryContainer: const Color(0xFF1D3577),
+        onPrimaryContainer: const Color(0xFFDCE4FF),
+        secondaryContainer: const Color(0xFF1A2236),
+        onSecondaryContainer: const Color(0xFFB4C6FF),
+        surface: const Color(0xFF0E1320),
+        onSurface: const Color(0xFFE8EBF3),
+        onSurfaceVariant: const Color(0xFFA4ABBD),
+        surfaceContainerHighest: const Color(0xFF1A2236),
+        outline: const Color(0xFF2E3B5E),
+        error: const Color(0xFFFF8A80),
+      );
 
   static ThemeData get light => _build(_lightScheme);
   static ThemeData get dark => _build(_darkScheme);
@@ -79,17 +81,47 @@ class AppTheme {
 
     final textTheme = base.textTheme
         .copyWith(
-          headlineMedium: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600),
-          headlineSmall: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
-          titleLarge: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-          titleMedium: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-          titleSmall: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          headlineMedium: const TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w600,
+          ),
+          headlineSmall: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w600,
+          ),
+          titleLarge: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+          ),
+          titleMedium: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+          ),
+          titleSmall: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
           bodyLarge: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
-          bodyMedium: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-          bodySmall: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w400),
-          labelLarge: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          labelMedium: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
-          labelSmall: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500),
+          bodyMedium: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w400,
+          ),
+          bodySmall: const TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w400,
+          ),
+          labelLarge: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+          labelMedium: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
+          ),
+          labelSmall: const TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w500,
+          ),
         )
         .apply(
           fontFamily: fontFamily,
@@ -118,7 +150,10 @@ class AppTheme {
         hintStyle: textTheme.bodyLarge?.copyWith(
           color: scheme.primary.withValues(alpha: 0.55),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
           borderSide: BorderSide.none,
@@ -169,7 +204,9 @@ class AppTheme {
         backgroundColor: scheme.secondaryContainer,
         selectedColor: scheme.primary,
         labelStyle: textTheme.labelMedium?.copyWith(color: scheme.primary),
-        secondaryLabelStyle: textTheme.labelMedium?.copyWith(color: scheme.onPrimary),
+        secondaryLabelStyle: textTheme.labelMedium?.copyWith(
+          color: scheme.onPrimary,
+        ),
         checkmarkColor: scheme.onPrimary,
         side: BorderSide.none,
         shape: const StadiumBorder(),

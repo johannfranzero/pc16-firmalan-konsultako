@@ -28,7 +28,8 @@ class DateChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
-      label: '${Formatters.fullDate(date)}'
+      label:
+          '${Formatters.fullDate(date)}'
           '${hasAppointment ? ', has appointment' : ''}',
       excludeSemantics: true,
       child: GestureDetector(
@@ -36,7 +37,6 @@ class DateChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 280),
           curve: Curves.easeOutCubic,
-          width: 48,
           padding: EdgeInsets.symmetric(
             vertical: isSelected ? AppSpacing.md : AppSpacing.sm,
           ),

@@ -14,16 +14,11 @@ class DoctorCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onFavoriteToggle;
 
-  /// Different screens use different prefixes so two cards for the same
-  /// doctor never share a Hero tag.
-  final String heroPrefix;
-
   const DoctorCard({
     super.key,
     required this.doctor,
     required this.onTap,
     required this.onFavoriteToggle,
-    this.heroPrefix = 'doctor',
   });
 
   @override
@@ -43,7 +38,8 @@ class DoctorCard extends StatelessWidget {
               DoctorAvatar(
                 imagePath: doctor.imagePath,
                 size: 76,
-                heroTag: '$heroPrefix-${doctor.id}',
+                // Matches the tag on the details screen (Hero animation).
+                heroTag: 'doctor-${doctor.id}',
                 semanticLabel: 'Photo of ${doctor.displayName}',
               ),
               const SizedBox(width: AppSpacing.md),
@@ -59,7 +55,9 @@ class DoctorCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: colors.surface,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusSm,
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

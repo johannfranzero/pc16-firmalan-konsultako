@@ -10,7 +10,8 @@ class Formatters {
       DateFormat('EEE, d MMM yyyy').format(date);
 
   /// "2 Dec 2026"
-  static String shortDate(DateTime date) => DateFormat('d MMM yyyy').format(date);
+  static String shortDate(DateTime date) =>
+      DateFormat('d MMM yyyy').format(date);
 
   /// "9:30 AM"
   static String time(DateTime date) => DateFormat('h:mm a').format(date);
@@ -23,7 +24,8 @@ class Formatters {
       DateFormat('EEE').format(date).toUpperCase();
 
   /// "December 2026"
-  static String monthYear(DateTime date) => DateFormat('MMMM yyyy').format(date);
+  static String monthYear(DateTime date) =>
+      DateFormat('MMMM yyyy').format(date);
 
   /// "2.4k" for big numbers.
   static String compact(int value) => NumberFormat.compact().format(value);

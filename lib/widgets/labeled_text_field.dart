@@ -59,7 +59,9 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
     if (widget.isPassword) {
       suffix = IconButton(
         tooltip: _obscured ? 'Show password' : 'Hide password',
-        icon: Icon(_obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+        icon: Icon(
+          _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+        ),
         onPressed: () => setState(() => _obscured = !_obscured),
       );
     } else if (widget.suffixIcon != null) {
@@ -87,7 +89,9 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
           style: theme.textTheme.bodyLarge,
           decoration: InputDecoration(
             hintText: widget.hint,
-            prefixIcon: widget.prefixIcon == null ? null : Icon(widget.prefixIcon),
+            prefixIcon: widget.prefixIcon == null
+                ? null
+                : Icon(widget.prefixIcon),
             suffixIcon: suffix,
           ),
         ),

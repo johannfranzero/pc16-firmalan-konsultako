@@ -15,10 +15,10 @@ class NotificationTile extends StatelessWidget {
   });
 
   IconData get _icon => switch (notification.type) {
-        NotificationType.appointment => Icons.event_available_rounded,
-        NotificationType.reminder => Icons.alarm_rounded,
-        NotificationType.healthTip => Icons.health_and_safety_outlined,
-      };
+    NotificationType.appointment => Icons.event_available_rounded,
+    NotificationType.reminder => Icons.alarm_rounded,
+    NotificationType.healthTip => Icons.health_and_safety_outlined,
+  };
 
   @override
   Widget build(BuildContext context) {

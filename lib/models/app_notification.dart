@@ -33,13 +33,13 @@ class AppNotification {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'message': message,
-        'createdAt': createdAt.toIso8601String(),
-        'type': type.name,
-        'isRead': isRead,
-      };
+    'id': id,
+    'title': title,
+    'message': message,
+    'createdAt': createdAt.toIso8601String(),
+    'type': type.name,
+    'isRead': isRead,
+  };
 
   factory AppNotification.fromJson(Map<String, dynamic> json) =>
       AppNotification(

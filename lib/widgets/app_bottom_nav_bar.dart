@@ -8,7 +8,11 @@ class NavItem {
   final IconData activeIcon;
   final String label;
 
-  const NavItem({required this.icon, required this.activeIcon, required this.label});
+  const NavItem({
+    required this.icon,
+    required this.activeIcon,
+    required this.label,
+  });
 }
 
 /// Rounded blue bottom bar from the Figma design (R6). The active tab
@@ -62,20 +66,26 @@ class AppBottomNavBar extends StatelessWidget {
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeOut,
                         padding: EdgeInsets.symmetric(
-                          horizontal: i == currentIndex ? AppSpacing.md : AppSpacing.sm,
+                          horizontal: i == currentIndex
+                              ? AppSpacing.md
+                              : AppSpacing.sm,
                           vertical: AppSpacing.sm,
                         ),
                         decoration: BoxDecoration(
                           color: i == currentIndex
                               ? colors.onPrimary.withValues(alpha: 0.22)
                               : Colors.transparent,
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radiusLg,
+                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              i == currentIndex ? items[i].activeIcon : items[i].icon,
+                              i == currentIndex
+                                  ? items[i].activeIcon
+                                  : items[i].icon,
                               color: colors.onPrimary,
                             ),
                             if (i == currentIndex) ...[

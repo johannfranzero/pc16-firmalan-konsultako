@@ -36,7 +36,9 @@ class MenuTile extends StatelessWidget {
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: isDestructive ? colors.errorContainer : colors.primaryContainer,
+          color: isDestructive
+              ? colors.errorContainer
+              : colors.primaryContainer,
           shape: BoxShape.circle,
         ),
         child: Icon(icon, color: accent),
@@ -48,8 +50,11 @@ class MenuTile extends StatelessWidget {
         ),
       ),
       subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: trailing ??
-          (onTap == null ? null : Icon(Icons.chevron_right_rounded, color: accent)),
+      trailing:
+          trailing ??
+          (onTap == null
+              ? null
+              : Icon(Icons.chevron_right_rounded, color: accent)),
     );
   }
 }

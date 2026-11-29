@@ -55,7 +55,10 @@ class AppointmentCard extends StatelessWidget {
                             color: colors.primary,
                           ),
                         ),
-                        Text(doctor.specialty, style: theme.textTheme.bodySmall),
+                        Text(
+                          doctor.specialty,
+                          style: theme.textTheme.bodySmall,
+                        ),
                         const SizedBox(height: AppSpacing.xs),
                         Text(
                           'For ${appointment.patientName}',
@@ -96,7 +99,9 @@ class AppointmentCard extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   'Reason: ${appointment.cancelReason}',
-                  style: theme.textTheme.bodySmall?.copyWith(color: colors.error),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.error,
+                  ),
                 ),
               ],
               if (appointment.isReviewed) ...[
@@ -162,9 +167,21 @@ class _StatusChip extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final (label, background, foreground) = switch (status) {
-      AppointmentStatus.upcoming => ('Upcoming', colors.primary, colors.onPrimary),
-      AppointmentStatus.completed => ('Done', colors.primaryContainer, colors.onPrimaryContainer),
-      AppointmentStatus.cancelled => ('Cancelled', colors.errorContainer, colors.onErrorContainer),
+      AppointmentStatus.upcoming => (
+        'Upcoming',
+        colors.primary,
+        colors.onPrimary,
+      ),
+      AppointmentStatus.completed => (
+        'Done',
+        colors.primaryContainer,
+        colors.onPrimaryContainer,
+      ),
+      AppointmentStatus.cancelled => (
+        'Cancelled',
+        colors.errorContainer,
+        colors.onErrorContainer,
+      ),
     };
     return Container(
       padding: const EdgeInsets.symmetric(

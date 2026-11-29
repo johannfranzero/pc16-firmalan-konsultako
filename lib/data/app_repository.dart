@@ -31,6 +31,7 @@ class AppRepository {
   static const _kOnboarded = 'onboarded';
   static const _kReminders = 'setting_reminders';
   static const _kHealthTips = 'setting_health_tips';
+  static const _kLocalPassword = 'local_password';
 
   late SharedPreferences _prefs;
 
@@ -70,23 +71,29 @@ class AppRepository {
     appointments = savedAppointments == null
         ? SampleData.appointments(doctors)
         : (jsonDecode(savedAppointments) as List)
-            .map((e) => Appointment.fromJson(e as Map<String, dynamic>, doctorById))
-            .toList();
+              .map(
+                (e) =>
+                    Appointment.fromJson(e as Map<String, dynamic>, doctorById),
+              )
+              .toList();
 
     final savedNotifications = _prefs.getString(_kNotifications);
     notifications = savedNotifications == null
         ? SampleData.notifications()
         : (jsonDecode(savedNotifications) as List)
-            .map((e) => AppNotification.fromJson(e as Map<String, dynamic>))
-            .toList();
+              .map((e) => AppNotification.fromJson(e as Map<String, dynamic>))
+              .toList();
 
     final savedProfile = _prefs.getString(_kProfile);
     profile = savedProfile == null
         ? SampleData.defaultProfile
-        : UserProfile.fromJson(jsonDecode(savedProfile) as Map<String, dynamic>);
+        : UserProfile.fromJson(
+            jsonDecode(savedProfile) as Map<String, dynamic>,
+          );
 
-    themeMode.value =
-        ThemeMode.values.byName(_prefs.getString(_kThemeMode) ?? 'light');
+    themeMode.value = ThemeMode.values.byName(
+      _prefs.getString(_kThemeMode) ?? 'light',
+    );
     isLoggedIn = _prefs.getBool(_kLoggedIn) ?? false;
     hasSeenOnboarding = _prefs.getBool(_kOnboarded) ?? false;
     remindersEnabled = _prefs.getBool(_kReminders) ?? true;
@@ -111,15 +118,17 @@ class AppRepository {
   List<Appointment> appointmentsWithStatus(AppointmentStatus status) {
     final list = appointments.where((a) => a.status == status).toList();
     // Upcoming: soonest first. Completed / cancelled: newest first.
-    list.sort((a, b) => status == AppointmentStatus.upcoming
-        ? a.dateTime.compareTo(b.dateTime)
-        : b.dateTime.compareTo(a.dateTime));
+    list.sort(
+      (a, b) => status == AppointmentStatus.upcoming
+          ? a.dateTime.compareTo(b.dateTime)
+          : b.dateTime.compareTo(a.dateTime),
+    );
     return list;
   }
 
   List<Appointment> upcomingOn(DateTime day) => appointmentsWithStatus(
-        AppointmentStatus.upcoming,
-      ).where((a) => DateUtils.isSameDay(a.dateTime, day)).toList();
+    AppointmentStatus.upcoming,
+  ).where((a) => DateUtils.isSameDay(a.dateTime, day)).toList();
 
   List<Doctor> get favoriteDoctors =>
       doctors.where((d) => d.isFavorite).toList();
@@ -129,11 +138,13 @@ class AppRepository {
   /// True if [doctor] already has an upcoming booking at [dateTime].
   /// [ignoreId] skips the appointment being edited.
   bool isSlotTaken(Doctor doctor, DateTime dateTime, {String? ignoreId}) {
-    return appointments.any((a) =>
-        a.id != ignoreId &&
-        a.isUpcoming &&
-        a.doctor.id == doctor.id &&
-        a.dateTime == dateTime);
+    return appointments.any(
+      (a) =>
+          a.id != ignoreId &&
+          a.isUpcoming &&
+          a.doctor.id == doctor.id &&
+          a.dateTime == dateTime,
+    );
   }
 
   // ------------------------------------------------------------ appointments
@@ -234,11 +245,15 @@ class AppRepository {
 
   // ------------------------------------------------------------ account
 
-  /// Simulated login: only the hard-coded demo account works.
+  /// Simulated login: checks the email and password against the one
+  /// local account (the demo account, or the one made in Sign Up).
   Future<bool> login(String email, String password) async {
     await Future.delayed(const Duration(milliseconds: 1200));
-    final ok = email.trim().toLowerCase() == profile.email.toLowerCase() &&
-        password == SampleData.demoPassword;
+    final savedPassword =
+        _prefs.getString(_kLocalPassword) ?? SampleData.demoPassword;
+    final ok =
+        email.trim().toLowerCase() == profile.email.toLowerCase() &&
+        password == savedPassword;
     if (ok) {
       isLoggedIn = true;
       await _prefs.setBool(_kLoggedIn, true);
@@ -246,11 +261,12 @@ class AppRepository {
     return ok;
   }
 
-  /// Simulated sign up: replaces the local profile. The password is not
-  /// stored anywhere; the demo password stays the same.
-  Future<void> signUp(UserProfile newProfile) async {
+  /// Simulated sign up: replaces the local account on this phone.
+  /// Demo only: the password is kept as plain text on the device.
+  Future<void> signUp(UserProfile newProfile, String password) async {
     await Future.delayed(const Duration(milliseconds: 1200));
     updateProfile(newProfile);
+    await _prefs.setString(_kLocalPassword, password);
     isLoggedIn = true;
     await _prefs.setBool(_kLoggedIn, true);
   }

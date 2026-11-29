@@ -39,109 +39,109 @@ class SampleData {
   ];
 
   static List<Doctor> doctors() => [
-        Doctor(
-          id: 'd1',
-          name: 'Marco Villanueva',
-          title: 'M.D.',
-          specialty: 'Family Medicine',
-          about:
-              'Dr. Villanueva has served the barangay health center for over a '
-              'decade. He handles general check-ups, fever, cough and colds, '
-              'blood pressure monitoring and referrals to the district hospital.',
-          imagePath: 'assets/images/doctor_1.png',
-          experienceYears: 12,
-          patientsServed: 2400,
-          rating: 4.9,
-          reviewCount: 186,
-          availableDays: [1, 3, 5],
-          timeSlots: ['8:00 AM', '9:00 AM', '10:00 AM', '1:00 PM', '2:00 PM'],
-        ),
-        Doctor(
-          id: 'd2',
-          name: 'Ana Liza Santos',
-          title: 'M.D., FPPS',
-          specialty: 'Pediatrics',
-          about:
-              'Dr. Santos takes care of infants and children up to 18 years old. '
-              'She runs the weekly immunization schedule and well-baby check-ups, '
-              'and gives advice on nutrition and growth.',
-          imagePath: 'assets/images/doctor_2.png',
-          experienceYears: 9,
-          patientsServed: 1850,
-          rating: 4.8,
-          reviewCount: 142,
-          availableDays: [2, 4, 6],
-          timeSlots: ['8:30 AM', '9:30 AM', '10:30 AM', '1:30 PM'],
-        ),
-        Doctor(
-          id: 'd3',
-          name: 'Ramon Bautista',
-          title: 'M.D.',
-          specialty: 'Internal Medicine',
-          about:
-              'Dr. Bautista focuses on adults with diabetes, hypertension and '
-              'other long-term conditions. He explains lab results and adjusts '
-              'maintenance medicines during follow-up visits.',
-          imagePath: 'assets/images/doctor_3.png',
-          experienceYears: 15,
-          patientsServed: 3100,
-          rating: 4.7,
-          reviewCount: 203,
-          availableDays: [1, 2, 4],
-          timeSlots: ['9:00 AM', '10:00 AM', '11:00 AM', '3:00 PM'],
-        ),
-        Doctor(
-          id: 'd4',
-          name: 'Grace Mendoza',
-          title: 'M.D., FPOGS',
-          specialty: 'OB-GYN',
-          about:
-              'Dr. Mendoza handles prenatal check-ups, family planning counseling '
-              'and women\'s health concerns. She works with the barangay health '
-              'workers on the maternal care program.',
-          imagePath: 'assets/images/doctor_4.png',
-          experienceYears: 11,
-          patientsServed: 1640,
-          rating: 4.9,
-          reviewCount: 158,
-          availableDays: [3, 5, 6],
-          timeSlots: ['8:00 AM', '9:00 AM', '1:00 PM', '2:00 PM', '3:00 PM'],
-        ),
-        Doctor(
-          id: 'd5',
-          name: 'Paolo Reyes',
-          title: 'D.M.D.',
-          specialty: 'Dentistry',
-          about:
-              'Dr. Reyes does dental check-ups, cleaning, simple extractions and '
-              'fluoride treatment for children. He also leads the school '
-              'tooth-brushing drive every quarter.',
-          imagePath: 'assets/images/doctor_5.png',
-          experienceYears: 7,
-          patientsServed: 1200,
-          rating: 4.6,
-          reviewCount: 97,
-          availableDays: [2, 5],
-          timeSlots: ['9:00 AM', '10:00 AM', '11:00 AM', '2:00 PM'],
-        ),
-        Doctor(
-          id: 'd6',
-          name: 'Liza Fernandez',
-          title: 'M.D., FPDS',
-          specialty: 'Dermatology',
-          about:
-              'Dr. Fernandez treats common skin problems such as rashes, '
-              'allergies, acne and fungal infections. She visits the health '
-              'center twice a week.',
-          imagePath: 'assets/images/doctor_6.png',
-          experienceYears: 8,
-          patientsServed: 980,
-          rating: 4.8,
-          reviewCount: 76,
-          availableDays: [4, 6],
-          timeSlots: ['10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM'],
-        ),
-      ];
+    Doctor(
+      id: 'd1',
+      name: 'Marco Villanueva',
+      title: 'M.D.',
+      specialty: 'Family Medicine',
+      about:
+          'Dr. Villanueva has served the barangay health center for over a '
+          'decade. He handles general check-ups, fever, cough and colds, '
+          'blood pressure monitoring and referrals to the district hospital.',
+      imagePath: 'assets/images/doctor_1.png',
+      experienceYears: 12,
+      patientsServed: 2400,
+      rating: 4.9,
+      reviewCount: 186,
+      availableDays: [1, 3, 5],
+      timeSlots: ['8:00 AM', '9:00 AM', '10:00 AM', '1:00 PM', '2:00 PM'],
+    ),
+    Doctor(
+      id: 'd2',
+      name: 'Ana Liza Santos',
+      title: 'M.D., FPPS',
+      specialty: 'Pediatrics',
+      about:
+          'Dr. Santos takes care of infants and children up to 18 years old. '
+          'She runs the weekly immunization schedule and well-baby check-ups, '
+          'and gives advice on nutrition and growth.',
+      imagePath: 'assets/images/doctor_2.png',
+      experienceYears: 9,
+      patientsServed: 1850,
+      rating: 4.8,
+      reviewCount: 142,
+      availableDays: [2, 4, 6],
+      timeSlots: ['8:30 AM', '9:30 AM', '10:30 AM', '1:30 PM'],
+    ),
+    Doctor(
+      id: 'd3',
+      name: 'Ramon Bautista',
+      title: 'M.D.',
+      specialty: 'Internal Medicine',
+      about:
+          'Dr. Bautista focuses on adults with diabetes, hypertension and '
+          'other long-term conditions. He explains lab results and adjusts '
+          'maintenance medicines during follow-up visits.',
+      imagePath: 'assets/images/doctor_3.png',
+      experienceYears: 15,
+      patientsServed: 3100,
+      rating: 4.7,
+      reviewCount: 203,
+      availableDays: [1, 2, 4],
+      timeSlots: ['9:00 AM', '10:00 AM', '11:00 AM', '3:00 PM'],
+    ),
+    Doctor(
+      id: 'd4',
+      name: 'Grace Mendoza',
+      title: 'M.D., FPOGS',
+      specialty: 'OB-GYN',
+      about:
+          'Dr. Mendoza handles prenatal check-ups, family planning counseling '
+          'and women\'s health concerns. She works with the barangay health '
+          'workers on the maternal care program.',
+      imagePath: 'assets/images/doctor_4.png',
+      experienceYears: 11,
+      patientsServed: 1640,
+      rating: 4.9,
+      reviewCount: 158,
+      availableDays: [3, 5, 6],
+      timeSlots: ['8:00 AM', '9:00 AM', '1:00 PM', '2:00 PM', '3:00 PM'],
+    ),
+    Doctor(
+      id: 'd5',
+      name: 'Paolo Reyes',
+      title: 'D.M.D.',
+      specialty: 'Dentistry',
+      about:
+          'Dr. Reyes does dental check-ups, cleaning, simple extractions and '
+          'fluoride treatment for children. He also leads the school '
+          'tooth-brushing drive every quarter.',
+      imagePath: 'assets/images/doctor_5.png',
+      experienceYears: 7,
+      patientsServed: 1200,
+      rating: 4.6,
+      reviewCount: 97,
+      availableDays: [2, 5],
+      timeSlots: ['9:00 AM', '10:00 AM', '11:00 AM', '2:00 PM'],
+    ),
+    Doctor(
+      id: 'd6',
+      name: 'Liza Fernandez',
+      title: 'M.D., FPDS',
+      specialty: 'Dermatology',
+      about:
+          'Dr. Fernandez treats common skin problems such as rashes, '
+          'allergies, acne and fungal infections. She visits the health '
+          'center twice a week.',
+      imagePath: 'assets/images/doctor_6.png',
+      experienceYears: 8,
+      patientsServed: 980,
+      rating: 4.8,
+      reviewCount: 76,
+      availableDays: [4, 6],
+      timeSlots: ['10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM'],
+    ),
+  ];
 
   /// Returns the [n]-th clinic day of [doctor] counted from [from].
   /// Negative [n] counts backwards (for past visits).
@@ -249,7 +249,8 @@ class SampleData {
       AppNotification(
         id: 'n1',
         title: 'Appointment reminder',
-        message: 'You have a check-up with Dr. Villanueva on your next clinic day. '
+        message:
+            'You have a check-up with Dr. Villanueva on your next clinic day. '
             'Please arrive 15 minutes early.',
         createdAt: now.subtract(const Duration(minutes: 25)),
         type: NotificationType.reminder,
@@ -257,7 +258,8 @@ class SampleData {
       AppNotification(
         id: 'n2',
         title: 'Free immunization day',
-        message: 'The health center gives free flu vaccines for seniors this '
+        message:
+            'The health center gives free flu vaccines for seniors this '
             'Saturday, 8 AM to 12 NN.',
         createdAt: now.subtract(const Duration(hours: 5)),
         type: NotificationType.healthTip,
@@ -273,7 +275,8 @@ class SampleData {
       AppNotification(
         id: 'n4',
         title: 'Health tip: stay hydrated',
-        message: 'Drink at least 8 glasses of water a day, especially during '
+        message:
+            'Drink at least 8 glasses of water a day, especially during '
             'hot weather.',
         createdAt: now.subtract(const Duration(days: 3)),
         type: NotificationType.healthTip,

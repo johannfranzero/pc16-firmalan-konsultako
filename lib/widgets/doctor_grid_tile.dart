@@ -40,7 +40,9 @@ class DoctorGridTile extends StatelessWidget {
                   DoctorAvatar(
                     imagePath: doctor.imagePath,
                     size: 84,
-                    heroTag: 'favorite-${doctor.id}',
+                    // Same tag as the details screen, so the photo flies
+                    // from the grid to the details page.
+                    heroTag: 'doctor-${doctor.id}',
                     semanticLabel: 'Photo of ${doctor.displayName}',
                   ),
                   const SizedBox(height: AppSpacing.sm),
