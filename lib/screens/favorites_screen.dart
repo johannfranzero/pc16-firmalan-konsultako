@@ -30,6 +30,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text('Dr. ${doctor.name} removed from favorites'),
+          persist: false,
+          duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'Undo',
             onPressed: () => setState(() => _repo.toggleFavorite(doctor)),

@@ -39,6 +39,10 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
+          // Snackbars with an action stay forever by default; let this
+          // one close by itself after 4 seconds.
+          persist: false,
+          duration: const Duration(seconds: 4),
           action: onUndo == null
               ? null
               : SnackBarAction(label: 'Undo', onPressed: onUndo),

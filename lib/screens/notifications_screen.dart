@@ -35,6 +35,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       ..showSnackBar(
         SnackBar(
           content: const Text('Notification removed'),
+          persist: false,
+          duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'Undo',
             onPressed: () =>
