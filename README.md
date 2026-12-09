@@ -2,7 +2,7 @@
 
 KonsultaKo helps barangay residents book and track check-ups with their health center doctors.
 
-**Developer:** Empeño, AJ; Firmalan, Johann Franz F.; Musñgi, Trishia; Sagad, Jose Romeo; Suay, Joseph, 3.6 BSIT<br>
+**Developer:** Empeño, AJ; Firmalan, Johann Franz F.; Musñgi, Trishia; Perante, Queen Czyrille; Sagad, Jose Romeo; Suay, Joseph, 3.6 BSIT<br>
 **Course:** PC16 Mobile Development with Lab, Milestone 3
 
 ## Target User and Problem
