@@ -64,7 +64,7 @@ Or install the APK from the [v1.0 Release](https://github.com/johannfranzero/pc1
 
 **Demo account:** `juan@konsultako.ph` / `Konsulta123` (the Log In screen also has a **Use** button that fills these in).
 
-**Demo video:** [link to be added]
+**Demo video:** [pc16-firmalan-konsultako-demo.mp4 on Google Drive](https://drive.google.com/file/d/1RVdwDmSI2JKszVEqvZF4fy3a_KwHn3Lu/view?usp=sharing)
 
 ## Folder Structure
 
