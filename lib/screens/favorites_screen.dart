@@ -34,7 +34,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'Undo',
-            onPressed: () => setState(() => _repo.toggleFavorite(doctor)),
+            // The snackbar can outlive this screen: change the data first,
+            // then redraw only if the screen is still open.
+            onPressed: () {
+              if (!doctor.isFavorite) _repo.toggleFavorite(doctor);
+              if (mounted) setState(() {});
+            },
           ),
         ),
       );

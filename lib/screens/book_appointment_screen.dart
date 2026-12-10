@@ -99,11 +99,19 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
 
   Future<void> _pickDate() async {
     final today = DateUtils.dateOnly(DateTime.now());
+    final lastDay = today.add(const Duration(days: 60));
+    // The picker only allows today to 60 days ahead. A visit being edited
+    // may already be in the past, so start on the next clinic day then.
+    final saved = _date;
+    final start =
+        saved != null && !saved.isBefore(today) && !saved.isAfter(lastDay)
+        ? saved
+        : _firstClinicDay();
     final picked = await showDatePicker(
       context: context,
-      initialDate: _date ?? _firstClinicDay(),
+      initialDate: start,
       firstDate: today,
-      lastDate: today.add(const Duration(days: 60)),
+      lastDate: lastDay,
       helpText: 'Clinic days: ${_doctor.scheduleLabel}',
       // Only the doctor's clinic days can be picked.
       selectableDayPredicate: _doctor.isAvailableOn,

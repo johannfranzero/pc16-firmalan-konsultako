@@ -71,7 +71,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     setState(() => _repo.cancelAppointment(appointment, reason));
     _showSnack(
       'Appointment cancelled',
-      onUndo: () => setState(() => _repo.restoreAppointment(appointment)),
+      onUndo: () => _undo(() => _repo.restoreAppointment(appointment)),
     );
   }
 
@@ -79,8 +79,16 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     setState(() => _repo.deleteAppointment(appointment));
     _showSnack(
       'Appointment removed from history',
-      onUndo: () => setState(() => _repo.insertAppointment(appointment)),
+      onUndo: () => _undo(() => _repo.insertAppointment(appointment)),
     );
+  }
+
+  /// Runs an Undo. The snackbar can outlive this screen (for example
+  /// after switching tabs), so the data is changed first and the screen
+  /// is only redrawn if it is still open.
+  void _undo(VoidCallback change) {
+    change();
+    if (mounted) setState(() {});
   }
 
   void _markCompleted(Appointment appointment) {

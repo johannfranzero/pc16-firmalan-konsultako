@@ -39,8 +39,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'Undo',
-            onPressed: () =>
-                setState(() => _repo.insertNotification(index, notification)),
+            // The snackbar can outlive this screen: change the data first,
+            // then redraw only if the screen is still open.
+            onPressed: () {
+              final at = index.clamp(0, _repo.notifications.length);
+              _repo.insertNotification(at, notification);
+              if (mounted) setState(() {});
+            },
           ),
         ),
       );
